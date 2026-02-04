@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-pink: #fbe4eb;
+            --accent-pink: #c41e3a;
+            --text-red: #c41e3a;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Varela Round', sans-serif;
+            background: linear-gradient(to bottom, #f48fb1, #f8bbd9, #fce4ec);
+            color: var(--text-red);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Screen Management */
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.5s ease-in-out;
+            max-width: 90%;
+        }
+
+        .active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Decorative Elements */
+        .header-img { width: 150px; margin-bottom: 20px; }
+        .heart-float { animation: float 3s ease-in-out infinite; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Buttons */
+       .btn-container { 
+        position: relative;
+        width: 400px; /* Fixed width to accommodate both buttons */
+        height: 60px; 
+        margin: 20px auto; /* Keeps the container centered */
+    }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            font-family: 'Varela Round', sans-serif;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+         .btn-yes { 
+        background-color: var(--accent-pink); 
+        color: white; 
+        /* Pin to the left side of the container */
+        position: absolute;
+        left: 0;
+        
+    }
+
+    .btn-no2 { background-color: var(--white); color: var(--text-red); border: 2px solid var(--text-red); position: relative; transition: all 0.3s ease; }
+
+
+        .btn-no { background-color: var(--white); color: var(--text-red); border: 2px solid var(--text-red); position: absolute; 
+         transition: all 0.3s ease; }
+        button:hover { transform: scale(1.1); }
+
+        /* Specific Page Styling */
+        .letter-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 5px 5px 0px var(--text-red);
+            line-height: 1.6;
+            max-width: 400px;
+        }
+
+        .gift-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .gift-card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 10px;
+            border: 2px solid var(--text-red);
+            cursor: pointer;
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: white;
+            border: 8px solid var(--text-red);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px;
+        }
+
+        /* Corner Decorations */
+        .corner-decor {
+            position: fixed;
+            width: 120px;
+            height: 120px;
+            opacity: 0.8;
+            z-index: -1;
+        }
+        
+        .top-left { top: 20px; left: 40px; animation: slideInLeft 1s ease-out; z-index: -5;}
+        .top-left2 { top: 110px; left: 120px; animation: slideInLeft 1s ease-out; z-index: -4;  width: 80px; height: 80px;}
+        .top-left3 { top: 120px; left: 20px; animation: slideInLeft 1s ease-out; z-index: -1; width: 100px; height: 100px;}
+        .top-left { top: 40px; left: 40px; animation: slideInLeft 1s ease-out; }
+        .top-right {
+            position: fixed;
+            width: 140px;
+            height: 140px;
+            opacity: 0.8;
+            z-index: -1;
+            top: 60px;
+            right: 80px;
+            animation: slideInRightRotate 1s ease-out forwards;
+            }
+
+            @keyframes slideInRightRotate {
+            from {
+                transform: translateX(100px) rotate(0deg);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0) rotate(20deg);
+                opacity: 0.8;
+            }
+            }
+
+        .bottom-left {
+            position: fixed;
+            width: 240px;
+            height: 240px;
+            opacity: 0.8;
+            z-index: -1;
+            bottom: -10px;
+            left: -10px;
+            animation: slideInBottomLeftRotate 1s ease-out forwards;
+            }
+
+            @keyframes slideInBottomLeftRotate {
+            from {
+                transform: translate(-100px, 100px) rotate(0deg);
+                opacity: 0;
+            }
+            to {
+                transform: translate(0, 0) rotate(40deg);
+                opacity: 0.8;
+            }
+            }
+
+        .bottom-right { 
+            position: fixed;
+            width: 210px;
+            height: 210px;
+            opacity: 0.8;
+            z-index: -1;
+            bottom: 60px;
+            right: 70px;
+            animation: slideInBottomRightRotate 1s ease-out forwards;
+            }
+
+            @keyframes slideInBottomRightRotate {
+            from {
+                transform: translate(100px, -100px) rotate(0deg);
+                opacity: 0;
+            }
+            to {
+                transform: translate(0, 0) rotate(-20deg);
+                opacity: 0.8;
+            }
+            }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 0.8; }
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Corner Decorations -->
+    <img class="corner-decor top-left" src="https://cdn-icons-png.flaticon.com/512/4490/4490076.png" alt="Valentine Balloons">
+    <img class="corner-decor top-left2" src="https://cdn-icons-png.flaticon.com/512/4490/4490076.png" alt="Valentine Balloons">
+    <img class="corner-decor top-left3" src="https://cdn-icons-png.flaticon.com/512/4490/4490076.png" alt="Valentine Balloons">
+     <img class="corner-decor top-right" src="https://cdn-icons-png.flaticon.com/512/14433/14433747.png" alt="February 14">
+    <img class="corner-decor bottom-left" src="https://cdn-icons-png.flaticon.com/512/4158/4158092.png"" alt="Bouquet icon">
+    <img class="corner-decor bottom-right" src="https://cdn-icons-png.flaticon.com/512/4490/4490029.png" alt="Love Letter Icon">
+
+    <div id="screen1" class="screen active">
+        <img src="https://cdn-icons-png.flaticon.com/512/677/677786.png" class="header-img heart-float" alt="Cute Bunny">
+        <h1>Hey,<br>Will you be my Valentine?</h1>
+        <div class="btn-container">
+            <button class="btn-yes" onclick="nextScreen('screenGiftMenu')">YES OF COURSE</button>
+            <button class="btn-no" onclick="nextScreen('screenTryAgain')">NO THANK YOU</button>
+        </div>
+    </div>
+
+    <div id="screenTryAgain" class="screen">
+        <img src="https://cdn-icons-png.flaticon.com/512/1469/1469600.png" class="header-img" alt="Sad Heart">
+        <h2>Try again please :(</h2>
+        <button class="btn-yes" onclick="nextScreen('screen1')">Try Again</button>
+    </div>
+
+    <div id="screenGiftMenu" class="screen">
+        <h1>Yay, you said yes!</h1>
+        <p>I made all these for you hehe</p>
+        <div class="gift-grid">
+            <div class="gift-card" onclick="nextScreen('screenRose')">Gift 1</div>
+            <div class="gift-card" onclick="nextScreen('screenLetter')">Gift 2</div>
+            <div class="gift-card" onclick="nextScreen('screenQR')">Gift 3</div>
+        </div>
+    </div>
+
+    <div id="screenRose" class="screen">
+        <h2>You get me. What else could I want?</h2>
+        <img src="https://cdn-icons-png.flaticon.com/512/3074/3074316.png" style="width:200px" alt="Balloons Icon">
+        <p><i>"Every moment, every choice, every tomorrow - I will have you. Always. Only you"</i></p>
+        <button class="btn-no2" onclick="nextScreen('screenGiftMenu')">Back to Gifts</button>
+    </div>
+
+    <div id="screenLetter" class="screen">
+
+  <h2>Words from my Heart</h2>
+
+  <div class="letter-box">
+    To the love of my life,<br><br>
+
+    Loving you has never felt loud or complicated, it feels right.
+    You understand me in ways I never had to explain, and you choose me
+    in the moments that matter most.<br><br>
+
+    With you, every day feels happer, every choice feels better,
+    and every tomorrow feels worth looking forward to.
+    You are not just someone I love -
+    <strong>you are the one I love</strong> and will fall in love again and again.<br><br>
+
+    No matter where life takes us, know this:
+    it has always been you, and it will always be you.<br><br>
+
+    <strong>Saranghae</strong><img src="https://cdn-icons-png.flaticon.com/128/2508/2508675.png" style="width:20px"alt="Heart Icon"><br> <br> 
+    — Yours Babluu
+  </div>
+
+  <br>
+  <button class="btn-no2" onclick="nextScreen('screenGiftMenu')">Back to Gifts</button>
+</div>
+
+
+    <div id="screenQR" class="screen">
+        <h2>A song for you</h2>
+        <div class="qr-placeholder">
+            <img 
+  src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://music.apple.com/in/song/daylight/1468058708"
+  alt="Daylight Song QR">
+
+        </div>
+        <p>Scan the QR code!</p>
+
+        
+        <button class="btn-no2" onclick="nextScreen('screen1')">Click to restart!</button>
+    </div>
+
+    <script>
+        function nextScreen(screenId) {
+            // Hide all screens
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(s => s.classList.remove('active'));
+            
+            // Show the target screen
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // Make NO button run away from mouse
+        document.addEventListener('DOMContentLoaded', function() {
+            const noButton = document.querySelector('.btn-no');
+            
+            noButton.addEventListener('mouseenter', function() {
+                const x = Math.random() * (window.innerWidth - 200);
+                const y = Math.random() * (window.innerHeight - 100);
+                
+                this.style.position = 'fixed';
+                this.style.left = x + 'px';
+                this.style.top = y + 'px';
+                this.style.zIndex = '1000';
+            });
+        });
+    </script>
+</body>
+</html>
